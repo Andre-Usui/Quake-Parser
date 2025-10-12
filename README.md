@@ -17,7 +17,7 @@ O projeto também dispõe da imagem **Docker** permitindo a execução ágil e c
 
 - **FastAPI**: Framework moderno e de alta performance para construção de APIs.
 - **Pydantic**: Para validação e serialização de dados das respostas da API (`schemas.py`).
-- **Python OOP**: Classes principais (`Game`, `QuakeParser`) encapsulam a lógica do domínio.
+- **Python OOP**: Classes principais (`Game`, `Parser`) encapsulam a lógica do domínio.
 - **Pattern de Repositórios**: `GameRepository` abstrai o acesso a dados e a lógica de parsing, permitindo fácil migração futura para banco de dados.
 - **Pattern de Services**: `GameService` centraliza a lógica de negócio, desacoplando os endpoints da API do acesso a dados.
 - **Rotas Modulares**: Endpoints organizados em `routes/`, facilitando escalabilidade e manutenção.
@@ -43,7 +43,7 @@ Graças à arquitetura atual, é possível:
 			- http://localhost/8000/ranking/  :  Para solicitar RANKING de todos os GAMES
 			- http://localhost/8000/ranking/{id}  :  Para solicitar RANKING de GAMES via id
 			- http://localhost/8000/preview  :  Para verificar leitura linha a linha do LOG nas primeiras 50 linhas
-			- http://localhost/8000/preview/{num}  :  Para verificar leitura linha a linha do LOG nas primeiras num linhas
+			- http://localhost/8000/preview/lines={num}  :  Para verificar leitura linha a linha do LOG nas primeiras num linhas
 
 
 	### Local: 
