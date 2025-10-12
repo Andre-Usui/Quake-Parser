@@ -23,8 +23,8 @@
   [ ] 3.1 - Definir test_parser
 [ ] 4 - Definir Routes para main.py
   [x] 4.1 - preview : GET para testes
-  [ ] 4.2 - getall : GET para lista de todos os GAMES
-  [ ] 4.3 - get/~id : GET para buscar GAMES por id
-  [ ] 4.4 - getrank/~id : Get para buscar GAMES por id e retornar lista de players em ordem de grandeza decrescente
+  [x] 4.2 - getall : GET para lista de todos os GAMES
+  [x] 4.3 - get/~id : GET para buscar GAMES por id
+  [x] 4.4 - getrank/~id : Get para buscar GAMES por id e retornar lista de players em ordem de grandeza decrescente
 [ ] 5 - Definir Services para rotas
 [ ] 6 - Definir Repositories para manutenção de dados
