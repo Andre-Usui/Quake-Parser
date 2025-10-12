@@ -3,82 +3,62 @@
 Projeto: parser de `games.log` do Quake 3 + API com FastAPI.
 
 ## Objetivo
+
 - Ler e agrupar dados de cada jogo do arquivo `games.log`.
 - Para cada jogo gerar `total_kills`, `players` e `kills` por jogador.
 - Disponibilizar uma API para consultar jogos por ID e ranking geral.
 
-## Executando
+## Tecnologias e Arquitetura
+
+Este projeto foi implementado usando **Python 3.13.2** e **FastAPI 0.119.0**, seguindo uma arquitetura limpa, modular e orientada a objetos.
+O projeto também dispõe da imagem **Docker** permitindo a execução ágil e controlada via **compose**.
+
+### Principais Tecnologias
+
+- **FastAPI**: Framework moderno e de alta performance para construção de APIs.
+- **Pydantic**: Para validação e serialização de dados das respostas da API (`schemas.py`).
+- **Python OOP**: Classes principais (`Game`, `QuakeParser`) encapsulam a lógica do domínio.
+- **Pattern de Repositórios**: `GameRepository` abstrai o acesso a dados e a lógica de parsing, permitindo fácil migração futura para banco de dados.
+- **Pattern de Services**: `GameService` centraliza a lógica de negócio, desacoplando os endpoints da API do acesso a dados.
+- **Rotas Modulares**: Endpoints organizados em `routes/`, facilitando escalabilidade e manutenção.
+- **Configurações Centrais**: `core.py` centraliza paths e configurações, facilitando alterações no ambiente.
+
+### Possíveis Melhorias Futuras
+
+Graças à arquitetura atual, é possível:
+- **Integração com Banco de Dados**: Os repositórios podem ser facilmente estendidos para buscar/armazenar os jogos em um banco de dados em vez de ler do log.
+- **Cache**: A camada de serviços pode implementar cache para rankings ou consultas frequentes.
+- **Análises Avançadas**: Adicionar endpoints para estatísticas adicionais ou filtros por mapa, arma ou jogador é simples.
+- **Testes Automatizados**: A separação entre parser, repositório e services facilita a criação de testes unitários.
+
+## Executando o App
+
 - Para executar o teste: 
-	- com Docker: docker-compose up --build
-		- Servidor em: http://localhost/8000
-	- local: 
+	### Docker: docker-compose up --build
+		- Servidor em: http://localhost/8000/
+			- http://localhost/8000/health/  :  Para verificar estabilidade da API
+			- http://localhost/8000/games/  :  Para solicitar todos os GAMES do LOG
+			- http://localhost/8000/games/{id}  :  Para solicitar GAMES via id
+			- http://localhost/8000/reload/  :  Para solicitar o PARSE execute o LOG novamente
+			- http://localhost/8000/ranking/  :  Para solicitar RANKING de todos os GAMES
+			- http://localhost/8000/ranking/{id}  :  Para solicitar RANKING de GAMES via id
+			- http://localhost/8000/preview  :  Para verificar leitura linha a linha do LOG nas primeiras 50 linhas
+			- http://localhost/8000/preview/{num}  :  Para verificar leitura linha a linha do LOG nas primeiras num linhas
+
+
+	### Local: 
+
 		- python -m venv venv
 		- source venv/bin/activate
 		- pip install -r requirements.txt
 		- uvicorn app.main:app --reload
 		- Servidor em: http://127.0.0.1:8000 
+		- http://127.0.0.1:8000/health/         : Para verificar estabilidade da API
+		- http://127.0.0.1:8000/games/          : Para solicitar todos os GAMES do LOG
+		- http://127.0.0.1:8000/games/{id}      : Para solicitar GAMES via id
+		- http://127.0.0.1:8000/games/reload/   : Para solicitar o PARSE execute o LOG novamente
+		- http://127.0.0.1:8000/ranking/        : Para solicitar RANKING de todos os GAMES
+		- http://127.0.0.1:8000/ranking/{id}    : Para solicitar RANKING de GAMES via id
+		- http://127.0.0.1:8000/preview         : Para verificar leitura linha a linha do LOG nas primeiras 50 linhas
+		- http://127.0.0.1:8000/preview/{num}   : Para verificar leitura linha a linha do LOG nas primeiras num linhas
 
-
-## Rotas
-A API está modularizada dentro de `app/routes/`:
-
-- `routes/games.py`: endpoints relacionados aos jogos
-  - `GET /games` — lista todos os jogos
-  - `GET /games/{id}` — retorna um jogo específico
-  - `POST /games/reload` — força reload do log
-- `routes/ranking.py`: endpoint do ranking global
-  - `GET /ranking` — retorna ranking geral de kills
-
-	
-# Quake Parser
-
-## Task 1
-
-Construa um parser para o arquivo de log games.log.
-
-O arquivo `games.log` é gerado pelo servidor de quake 3 arena. Ele registra todas as informações dos jogos, quando um jogo começa, quando termina, quem matou quem, quem morreu pq caiu no vazio, quem morreu machucado, entre outros.
-
-O parser deve ser capaz de ler o arquivo, agrupar os dados de cada jogo, e em cada jogo deve coletar as informações de morte.
-
-### Exemplo
-
-  	21:42 Kill: 1022 2 22: <world> killed Isgalamido by MOD_TRIGGER_HURT
-  
-  O player "Isgalamido" morreu pois estava ferido e caiu de uma altura que o matou.
-
-  	2:22 Kill: 3 2 10: Isgalamido killed Dono da Bola by MOD_RAILGUN
-  
-  O player "Isgalamido" matou o player Dono da Bola usando a arma Railgun.
-  
-Para cada jogo o parser deve gerar algo como:
-
-    game_1: {
-	    total_kills: 45;
-	    players: ["Dono da bola", "Isgalamido", "Zeh"]
-	    kills: {
-	      "Dono da bola": 5,
-	      "Isgalamido": 18,
-	      "Zeh": 20
-	    }
-	  }
-
-### Observações
-
-1. Quando o `<world>` mata o player ele perde -1 kill.
-2. `<world>` não é um player e não deve aparecer na lista de players e nem no dicionário de kills.
-3. `total_kills` são os kills dos games, isso inclui mortes do `<world>`.
-
-## Task 2
-
-Após construir o parser construa um script que imprima um relatório de cada jogo (simplemente imprimindo o hash) e um ranking geral de kills por jogador.
-
-## Task 3
-
-Construir uma API com qualquer Linguagem que busque o resultado do Game por ID.
-
-# Requisitos
-
-1. O exercício poderá ser feito em qualquer linguagem, mas você deverá utilizar os conceitos de POO.
-2. Use git e tente fazer commits pequenos e bem descritos.
-3. Faça pelo menos um README explicando como fazer o setup, uma explicação da solução proposta
-4. Siga o que considera boas práticas de programação, coisas que um bom desenvolvedor olhe no seu código e não ache "feio" ou "ruim".
