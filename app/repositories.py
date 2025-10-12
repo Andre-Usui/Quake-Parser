@@ -1,7 +1,7 @@
 # app/repositories.py
 import json
 from typing import List, Optional
-from app.parser import QuakeParser
+from app.parser import Parser
 from app.models import Game
 from pathlib import Path
 
@@ -17,7 +17,7 @@ class GameRepository:
         self._games: List[Game] = []
 
     def load(self) -> List[dict]:
-        parser = QuakeParser(self.log_path)
+        parser = Parser(self.log_path)
         games = parser.parse()
         self._games = games
         return [g.to_dict() for g in games]
