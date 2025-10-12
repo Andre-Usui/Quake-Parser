@@ -1,7 +1,35 @@
-Para executar o teste, execute: docker-compose up --build
-Faça chamadas get '/run', '/getall', '/get/~id', '/getrank/~id'
+# Quake Parser API (FastAPI)
+
+Projeto: parser de `games.log` do Quake 3 + API com FastAPI.
+
+## Objetivo
+- Ler e agrupar dados de cada jogo do arquivo `games.log`.
+- Para cada jogo gerar `total_kills`, `players` e `kills` por jogador.
+- Disponibilizar uma API para consultar jogos por ID e ranking geral.
+
+## Executando
+- Para executar o teste: 
+	- com Docker: docker-compose up --build
+		- Servidor em: http://localhost/8000
+	- local: 
+		- python -m venv venv
+		- source venv/bin/activate
+		- pip install -r requirements.txt
+		- uvicorn app.main:app --reload
+		- Servidor em: http://127.0.0.1:8000 
 
 
+## Rotas
+A API está modularizada dentro de `app/routes/`:
+
+- `routes/games.py`: endpoints relacionados aos jogos
+  - `GET /games` — lista todos os jogos
+  - `GET /games/{id}` — retorna um jogo específico
+  - `POST /games/reload` — força reload do log
+- `routes/ranking.py`: endpoint do ranking global
+  - `GET /ranking` — retorna ranking geral de kills
+
+	
 # Quake Parser
 
 ## Task 1

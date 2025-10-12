@@ -21,7 +21,7 @@
       [x] 2.3.2.4 - Kill: _process_kill()
 [ ] 3 - Definir rotas para testes
   [ ] 3.1 - Definir test_parser
-[ ] 4 - Definir Routes para main.py
+[x] 4 - Definir Routes para main.py
   [x] 4.1 - preview : GET para testes
   [x] 4.2 - getall : GET para lista de todos os GAMES
   [x] 4.3 - get/~id : GET para buscar GAMES por id
