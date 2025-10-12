@@ -1,3 +1,7 @@
+Para executar o teste, execute: docker-compose up --build
+Faça chamadas get '/run', '/getall', '/get/~id', '/getrank/~id'
+
+
 # Quake Parser
 
 ## Task 1
